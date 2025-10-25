@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+            body{font-size: 24px;}
+            fieldset{width: 50%;}
+            input{padding: 5px 20px;}
+            .btn1{padding: 10px 20px;font-size: 20px;background-color: green;color: white;text-align: center;}
+            .quiz-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 800px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .question {
+      margin: 20px 0;
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:HTML </h3>
+        
+3.
+  <div class="quiz-container">
+    <h2>Online Quiz</h2>
+    <form id="quizForm">
+      <div class="question">
+        <p>1. Which planet is known as the Red Planet??</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="Earth"> Earth</label>
+          <label><input type="radio" name="q1" value="Mars"> Mars</label>
+          <label><input type="radio" name="q1" value="Jupiter"> Jupiter</label>
+          <label><input type="radio" name="q1" value="Saturn"> Saturn</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. What is the longest river in the world??</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="Computer Style Sheets"> Amazon</label>
+          <label><input type="radio" name="q2" value="Cascading Style Sheets"> Mississippi</label>
+          <label><input type="radio" name="q2" value="Creative Style System"> Nile </label>
+          <label><input type="radio" name="q2" value="Colorful Style Sheets"> None of the above</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. Which continent is the smallest?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="Europe">Europe</label>
+          <label><input type="radio" name="q3" value="Australia">Australia</label>
+          <label><input type="radio" name="q3" value="Asia">Asia</label>
+          <label><input type="radio" name="q3" value="Antartica">Antartica</label>
+        </div>
+      </div>
+
+      <button type="button" onclick="submitQuiz()">Submit</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function submitQuiz() {
+      let score = 0;
+
+      const answers = {
+        q1: "Jupiter",
+        q2: "Nile",
+        q3: "Antartica"
+      };
+
+      for (let key in answers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        if (selected && selected.value === answers[key]) {
+          score++;
+        }
+      }
+
+      const result = document.getElementById("result");
+      result.textContent = `You scored ${score} out of ${Object.keys(answers).length}!`;
+    }
+  </script>
+
+    </body>
+</html>
